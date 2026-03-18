@@ -1,0 +1,86 @@
+server:
+  port: 8080
+  mode: debug  # debug / release / test
+
+database:
+  driver: sqlite    # mysql / postgres / sqlite / dm / kingbase
+  host: 127.0.0.1
+  port: 3306
+  username: root
+  password: root123
+  dbname: admin_system
+  charset: utf8mb4
+  sslmode: disable          # postgres/kingbase: disable, require, verify-ca, verify-full
+  dbpath: data.db           # sqlite 文件路径 (默认写入 server 根目录)
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 3600   # 连接最大存活时间(秒)
+  conn_max_idle_time: 600   # 空闲连接最大存活时间(秒)
+
+redis:
+  mode: standalone           # standalone / sentinel / cluster
+  host: 127.0.0.1
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 10
+  # addrs:                   # 集群/哨兵地址列表
+  #   - 127.0.0.1:6379
+  #   - 127.0.0.1:6380
+  # master_name: mymaster    # 哨兵 master 名称
+
+jwt:
+  secret: admin-system-jwt-secret-key-2024
+  expires: 7200       # Token 有效期(秒) 2小时
+  issuer: admin-system
+
+casbin:
+  model_path: rbac/model.conf
+
+log:
+  level: info
+  format: json
+  directory: logs
+  max_size: 100       # 单个日志文件最大大小(MB)
+  max_backups: 5      # 保留旧文件个数
+  max_age: 30         # 保留天数
+  compress: false     # 是否压缩归档
+
+storage:
+  type: local          # local / s3 / oss / cos / qiniu / webdav
+  local:
+    base_path: uploads
+    base_url: /uploads
+  s3:
+    endpoint: play.min.io
+    bucket: admin-system
+    region: us-east-1
+    access_key: ""
+    secret_key: ""
+    use_ssl: true
+  oss:                  # 阿里云 OSS
+    endpoint: oss-cn-hangzhou.aliyuncs.com
+    bucket: admin-system
+    access_key: ""
+    secret_key: ""
+  cos:                  # 腾讯云 COS
+    bucket_url: https://admin-system-1250000000.cos.ap-guangzhou.myqcloud.com
+    region: ap-guangzhou
+    secret_id: ""
+    secret_key: ""
+  qiniu:                # 七牛云
+    access_key: ""
+    secret_key: ""
+    bucket: admin-system
+    domain: cdn.example.com
+    zone: huadong       # huadong, huabei, huanan, beimei, xinjiapo
+  webdav:
+    url: https://webdav.example.com
+    username: ""
+    password: ""
+    base_path: /admin-system
+
+
+grpc:
+  port: 9090
+  enabled: false
