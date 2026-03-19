@@ -16,6 +16,24 @@
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/login.png" alt="Login Page" width="400"/><br/><sub>登录页面</sub></td>
+    <td><img src="docs/screenshots/dashboard.png" alt="Dashboard" width="400"/><br/><sub>工作台仪表盘</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/user_management.png" alt="User Management" width="400"/><br/><sub>用户管理 (CSV 导入/导出)</sub></td>
+    <td><img src="docs/screenshots/role_management.png" alt="Role Management" width="400"/><br/><sub>角色管理 (Casbin RBAC)</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/cms_editor.png" alt="CMS Markdown Editor" width="800"/><br/><sub>CMS Markdown 编辑器 (react-markdown + remark-gfm + 封面上传)</sub></td>
+  </tr>
+</table>
+
+---
+
 ## Overview
 
 GoAdminX 是一个开箱即用的企业级后台管理脚手架，提供完整的权限管理、业务示范模块和开发者工具链。它不仅仅是一个 CRUD 管理后台，而是一个带有**工作流引擎、定时任务调度、通知推送、代码生成器**等平台级能力的快速开发基座。
